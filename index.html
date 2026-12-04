@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xylon Chan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE occasion: a personal site that feels like a made object, playful but exact
+   IDEA a Singapore polymer banknote, and the life of a payment: authorised, cleared, settled, reconciled
+   PICTURE a 3D specimen note with a foil window that turns as you scroll and spins when dragged; a live toy ledger below
+   COLOUR plum note field, lilac paper, vermilion accent, holographic foil only in the window
+   TYPE Bodoni Moda for engraved numerals and names, Hanken Grotesk for text
+   LAYOUT laptop: huge name across the top, note full width beneath; phone: name, line, note, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#efe7f8,#130a20);--ink:light-dark(#22123a,#f1eafb);--muted:light-dark(#5b4a75,#bcabd6);--card:light-dark(#fff,#1e1232);--rule:light-dark(rgba(34,18,58,.14),rgba(241,234,251,.14));--plum:#2c1450;--plum2:#4a2585;--acc:#ff5a36;--ok:light-dark(#0f7a52,#5fe0a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:24px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+button{font:600 16px "Hanken Grotesk",sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.solid{background:var(--acc);border-color:var(--acc);color:#1a0a10}
+/* status rail */
+.rail{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--plum) 94%,transparent);backdrop-filter:blur(8px);color:#f1eafb;padding:10px max(5vw,16px)}
+.rail .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.rail .me{font:600 20px "Bodoni Moda",serif;text-decoration:none}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:relative}
+.stages a{font-size:13px;text-decoration:none;opacity:.6;padding:6px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stages a.on{opacity:1;font-weight:700}
+.track{position:absolute;left:0;right:0;bottom:2px;height:3px;background:rgba(241,234,251,.2);border-radius:3px}
+.fill{height:100%;width:0;background:var(--acc);border-radius:3px;position:relative}
+.fill::after{content:"";position:absolute;right:-6px;top:-4.5px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--plum)}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 80% 10%,var(--plum2),var(--plum) 60%);color:#f1eafb}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(76px,13vw,176px);font-weight:500;line-height:.86;letter-spacing:-.035em}
+.hero h1 i{font-weight:400}
+.hero .lede{font-size:clamp(18px,2vw,21px);max-width:32ch}
+.hero .lede b{color:#ffb39f;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(241,234,251,.5);text-decoration:none;font-weight:600}
+.links a.go{background:var(--acc);border-color:var(--acc);color:#1a0a10}
+.stage{perspective:1400px;display:grid;place-items:center;padding:clamp(28px,5vw,64px) 0 8px}
+.note{--rx:8deg;--ry:-16deg;position:relative;width:min(640px,100%);aspect-ratio:2.05/1;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.note.drag{cursor:grabbing}
+.face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.18)}
+.front{background:repeating-radial-gradient(circle at 78% 50%,transparent 0 5px,rgba(255,255,255,.07) 5px 6px),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px),linear-gradient(120deg,#5a2ea0,#3a1a6b 55%,#2a1050)}
+.back{transform:rotateY(180deg);background:repeating-linear-gradient(65deg,rgba(255,255,255,.06) 0 1px,transparent 1px 8px),linear-gradient(120deg,#e9dcfb,#cdb6f0);color:#22123a;padding:5% 6%;display:grid;grid-template-rows:auto 1fr auto;gap:6px}
+.face svg{position:absolute;inset:0;width:100%;height:100%}
+.win{position:absolute;left:5%;top:14%;width:20%;height:72%;border-radius:40% 40% 12px 12px;background:conic-gradient(from calc(var(--f,0) * 1deg),#9ff2ff,#f5b8ff,#fff0a8,#a8ffd6,#b5c3ff,#9ff2ff);opacity:.85;mix-blend-mode:screen;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.back h3{font-size:clamp(16px,3vw,26px)}
+.back ul{margin:0;padding-left:18px;font-size:clamp(13px,1.9vw,16px);line-height:1.35}
+.back .ser{font:500 clamp(13px,1.6vw,14px) "Bodoni Moda",serif;display:flex;justify-content:space-between}
+.hint{text-align:center;font-size:14px;opacity:.75;margin-top:18px}
+/* now */
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
+.rows{border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.row b{font-family:"Bodoni Moda",serif;font-size:19px;font-weight:600}
+/* ledger toy */
+.toy{background:var(--plum);color:#f1eafb}
+.toygrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(241,234,251,.16);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.bal div{background:rgba(255,255,255,.07);border-radius:12px;padding:12px 14px}
+.bal span{display:block;font-size:14px;opacity:.75}
+.bal strong{font:600 clamp(28px,4vw,40px) "Bodoni Moda",serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inv{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:rgba(95,224,166,.14);color:#8ff0c2;font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.toy button{color:#f1eafb}
+.toy button.solid{color:#1a0a10}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;font-size:13px;opacity:.7;padding:6px 8px;border-bottom:1px solid rgba(241,234,251,.2)}
+td{padding:8px;border-bottom:1px solid rgba(241,234,251,.1);white-space:nowrap}
+td.n,th.n{text-align:right}
+tr.new td{animation:post .9s ease-out}
+@keyframes post{from{background:rgba(255,90,54,.35)}to{background:transparent}}
+.log{margin:14px 0 0;padding:0;list-style:none;font-size:14px;max-height:9.5em;overflow:auto}
+.log li{padding:5px 0;border-bottom:1px dashed rgba(241,234,251,.14);overflow-wrap:anywhere}
+.log em{font-style:normal;color:#ffb39f}
+.scroll{overflow-x:auto}
+/* projects */
+.spot{display:inline-block;background:var(--acc);color:#1a0a10;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.pts{margin:0 0 6px;padding-left:20px}
+.pts li{margin-bottom:6px}
+.grp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(16px,3vw,40px);padding:32px 0;border-top:1.5px solid var(--ink);margin-top:28px}
+.grp+.grp{margin-top:0}
+.grp h3{font-size:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.pn{background:var(--card);border-radius:16px;border:1px solid var(--rule);overflow:hidden;display:flex;flex-direction:column}
+.pn .strip{height:74px;position:relative;color:#f1eafb;padding:12px 18px;display:flex;justify-content:space-between;align-items:flex-start;background:repeating-radial-gradient(circle at 90% 120%,transparent 0 4px,rgba(255,255,255,.1) 4px 5px),linear-gradient(120deg,var(--c1),var(--c2))}
+.pn .den{font:600 34px/1 "Bodoni Moda",serif}
+.pn .serial{font:500 14px "Bodoni Moda",serif;opacity:.85}
+.pn .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pn ul{margin:0;padding-left:18px;font-size:16px}
+.pn .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);white-space:nowrap}
+.pn a.more{font-weight:600}
+/* experience */
+.xp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.xp article{border-top:3px solid var(--plum2);padding-top:16px}
+:root:not([data-theme=light]) .xp article{border-color:light-dark(var(--plum2),#b48cf0)}
+/* off the clock */
+.off{background:light-dark(#e3d6f5,#1b0f2e)}
+.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,32px);margin-top:28px}
+.stamp{background:#fff;padding:10px 10px 14px;border:0;border-radius:0;min-height:0;cursor:pointer;color:#22123a;text-align:left;font-weight:500;transition:transform .35s cubic-bezier(.2,.9,.3,1.3);-webkit-mask:radial-gradient(circle 6px at 6px 6px,transparent 98%,#000) -6px -6px/14px 14px;mask:radial-gradient(circle 6px at 6px 6px,transparent 98%,#000) -6px -6px/14px 14px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.stamp:nth-child(1){transform:rotate(-3deg)}.stamp:nth-child(2){transform:rotate(2deg) translateY(10px)}.stamp:nth-child(3){transform:rotate(-1.5deg)}
+.stamp.up{transform:rotate(0) scale(1.06) translateY(-8px);z-index:2;position:relative}
+.stamp:hover{background:#fff}
+.stamp svg{display:block;width:100%;aspect-ratio:4/5;height:auto}
+.stamp span{display:block;padding:10px 4px 0;font-size:15px}
+footer{background:var(--plum);color:#f1eafb}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.receipt{font-variant-numeric:tabular-nums;border-top:1.5px dashed rgba(241,234,251,.4);padding-top:14px;display:grid;gap:6px;font-size:16px}
+.receipt div{display:flex;justify-content:space-between;gap:12px}
+.receipt .tot{font:600 22px "Bodoni Moda",serif;border-top:1.5px solid rgba(241,234,251,.6);padding-top:8px;margin-top:4px}
+.receipt .tot span:last-child{color:#8ff0c2}
+@media(max-width:860px){.hero .top,.now,.toygrid,.grp,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rail .wrap{grid-template-columns:minmax(0,1fr);gap:4px}.rail .me{font-size:17px}.row{grid-template-columns:minmax(0,1fr);gap:2px}.stamps{grid-template-columns:repeat(2,minmax(0,1fr))}.stamp:nth-child(3){grid-column:1/-1;width:60%;justify-self:center}td,th{padding:6px 4px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.stamp,tr.new td{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="Sections">
+  <div class="wrap">
+    <a class="me" href="#top">Xylon Chan</a>
+    <div class="stages" id="stages">
+      <a href="#now" data-s="now">Now</a>
+      <a href="#projects" data-s="projects">Projects</a>
+      <a href="#work" data-s="work">Experience</a>
+      <a href="#off" data-s="off">Life</a>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1>Xylon <i>Chan</i></h1>
+      <div>
+        <p class="lede">Year 3 Computer Engineering at NUS. I like building <b>reliable software that has to be right</b>.</p>
+        <div class="links"><a class="go" href="#projects">See my projects</a><a href="https://www.linkedin.com/in/xylon-chan-yc">LinkedIn</a><a href="https://github.com/xylonc">GitHub</a></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="note" id="note" role="button" tabindex="0" aria-label="Specimen note. Tap or press Enter to flip it over.">
+        <div class="face front">
+          <svg viewBox="0 0 640 312" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="rgba(255,255,255,.22)">
+              <ellipse cx="420" cy="160" rx="96" ry="112"/><ellipse cx="420" cy="160" rx="84" ry="100"/><ellipse cx="420" cy="160" rx="72" ry="88" stroke-dasharray="2 4"/>
+            </g>
+            <ellipse cx="420" cy="160" rx="66" ry="82" fill="rgba(255,255,255,.08)"/>
+            <text x="420" y="182" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="66" font-weight="600" fill="#f1eafb">XC</text>
+            <text x="190" y="52" font-family="Hanken Grotesk,sans-serif" font-size="20" fill="#e7d9fb" opacity=".9">Specimen · not legal tender</text>
+            <text x="190" y="268" font-family="Bodoni Moda,serif" font-size="22" fill="#f1eafb">Backend · Data · Security</text>
+            <text x="606" y="74" text-anchor="end" font-family="Bodoni Moda,serif" font-size="58" font-weight="700" fill="#ffb39f">0.00</text>
+            <text x="606" y="98" text-anchor="end" font-family="Hanken Grotesk,sans-serif" font-size="14" fill="#e7d9fb">unreconciled difference</text>
+            <text x="606" y="280" text-anchor="end" font-family="Bodoni Moda,serif" font-size="17" fill="#e7d9fb" letter-spacing="1">XC 000 2027</text>
+          </svg>
+          <div class="win"></div>
+        </div>
+        <div class="face back">
+          <h3>Currently in circulation</h3>
+          <ul>
+            <li>Year 3 Computer Engineering, NUS</li>
+            <li>Extending my Go payment ledger</li>
+            <li>Building a database from scratch</li>
+            <li>Open to software engineering roles</li>
+          </ul>
+          <div class="ser"><span>Xylon Chan</span><span>XC 000 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Drag the note to spin it, or tap to flip it over.</p>
+  </div>
+</header>
+
+<section class="band" id="now" data-stage="now">
+  <div class="wrap now">
+    <div>
+      <h2>What I'm up to now</h2>
+      <p class="muted" style="margin-top:14px">Updated December 2026.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><b>Studying</b><span>Year 3 Computer Engineering at NUS, with a minor in AI. Graduating 2028.</span></div>
+      <div class="row"><b>Building</b><span>The next piece of my Go Payment Ledger: a fraud scoring service that sits beside transfers.</span></div>
+      <div class="row"><b>Learning</b><span>How databases really work, by writing one from scratch: storage, indexes, then transactions.</span></div>
+      <div class="row"><b>Certified</b><span>EDB Postgres AI Database Essentials (v18), passed November 2026.</span></div>
+      <div class="row"><b>Looking for</b><span>Software engineering internships. Backend, data and infrastructure are my favourites, but I'm open to most things.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band toy" id="projects" data-stage="projects">
+  <div class="wrap toygrid">
+    <div>
+      <p class="spot">Spotlight: my proudest project so far</p>
+      <h2>Go Payment Ledger</h2>
+      <p style="margin-top:16px">A double-entry ledger in Go and PostgreSQL, built to stay correct when things go wrong.</p>
+      <ul class="pts">
+        <li>Each transfer writes balanced entries in one database transaction</li>
+        <li>Retries are made safe by a unique constraint in the database, not a check in app code</li>
+        <li>A duplicate replays the exact stored response, so a retry after a redeploy still gets the original answer</li>
+        <li>A 50-goroutine test under Go's race detector proves one transfer, two entries and 50 identical responses. I broke it on purpose twice to make sure it really catches bugs</li>
+        <li>A reconciliation command fails CI if any transfer's entries don't sum to zero</li>
+      </ul>
+      <div class="links"><a class="go" href="https://github.com/xylonc/Go-Payment-Ledger">View on GitHub</a></div>
+      <h3 style="margin-top:32px">Try it: send money twice, it only moves once</h3>
+      <p style="margin-top:10px">Each transfer is saved under a key. If a retry with the same key hits Postgres's unique constraint (error 23505), the ledger replays the saved response instead of posting again. This toy runs in your browser; the real one is Go and PostgreSQL.</p>
+    </div>
+    <div class="panel">
+      <div class="bal">
+        <div><span>Wallet</span><strong id="bW">S$200</strong></div>
+        <div><span>Merchant</span><strong id="bM">S$0</strong></div>
+      </div>
+      <div class="inv"><span>Sum of all entries</span><span id="inv">0.00 ✓ balanced</span></div>
+      <div class="btns">
+        <button class="solid" id="send">Send S$25</button>
+        <button id="retry">Retry last request</button>
+        <button id="storm">5 retries at once</button>
+        <button id="reset">Reset</button>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Key</th><th>Account</th><th class="n">Amount</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <ul class="log" id="log" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <div class="wrap">
+    <h2>More projects</h2>
+    <div id="groups"></div>
+  </div>
+</section>
+
+<section class="band" id="work" data-stage="work" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">Experience</h2>
+    <div class="xp">
+      <article>
+        <h3>Associate Engineer Intern (DataOps &amp; AI), PCS Security</h3>
+        <p class="muted small">Jun – Dec 2026</p>
+        <p>Proposed and built DBGuardAI, built Elasticsearch ingestion pipelines on a two-node lab, and built Yamly with a team at the internal hackathon. All three are in Projects.</p>
+      </article>
+      <article>
+        <h3>Orientation Group Leader, Adventure Plus</h3>
+        <p class="muted small">May 2024 – present</p>
+        <p>Lead overnight outdoor education camps for groups of about 30 students, building trust and teamwork under time pressure.</p>
+      </article>
+      <article>
+        <h3>Vice-Captain, King Edward VII Hall Ultimate Frisbee</h3>
+        <p class="muted small">Mar 2025 – present</p>
+        <p>Lead a squad of 20 players through structured weekly training, with a culture built on growth and feedback.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band off" id="off" data-stage="off">
+  <div class="wrap">
+    <h2>Off the clock</h2>
+    <p class="muted" style="margin-top:12px">Tap a stamp to pick it up. Illustrations stand in until real photos go here.</p>
+    <div class="stamps" id="stamps"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h2>Let's settle this.</h2>
+      <p style="margin-top:14px;max-width:40ch">Working on something interesting, or just want to chat? I'd like to hear from you.</p>
+      <p style="font:500 clamp(20px,3vw,26px) 'Bodoni Moda',serif;overflow-wrap:anywhere;margin:18px 0 0"><a href="mailto:chanycxylon@gmail.com">chanycxylon@gmail.com</a></p>
+      <div class="links"><a class="go" href="resume.pdf">Resume (PDF)</a><a href="https://www.linkedin.com/in/xylon-chan-yc">LinkedIn</a><a href="https://github.com/xylonc">GitHub</a></div>
+    </div>
+    <div class="receipt" aria-label="Summary">
+      <div><span>Projects</span><span>6</span></div>
+      <div><span>Internships</span><span>1</span></div>
+      <div><span>Certifications</span><span>1</span></div>
+      <div class="tot"><span>Balance</span><span>Reconciled ✓</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* projects */
+const groups=[
+ {name:'Agentic AI',blurb:'AI for security work, kept in a sandbox and checked before a human signs off.',items:[
+  {name:'DBGuardAI',c1:'#b0306a',c2:'#4a1240',pts:['Checks a PostgreSQL database against the CIS benchmark','Trials each fix in a sandbox, and an LLM flags the operational risk before a DBA signs off','Every check quotes its CIS pass condition and is pinned to a hash of the source text, so outdated checks are rejected','Estimated to cut manual hardening from three working days to one'],tags:['PostgreSQL','LLM','Security'],note:'Built at PCS Security; the code now lives with the company.'},
+  {name:'Yamly',c1:'#7a2fb0',c2:'#2e1050',pts:['Air-gapped agent system that ingests GitHub vulnerability scan reports','Spins up a sandbox with the reported code and attempts the exploit, so findings are confirmed by running them','A LangGraph blue agent patches, the sandbox re-runs the exploit, and it loops until the patch holds'],tags:['LangGraph','Agents','Security'],note:'Built with a team at the PCS internal hackathon.'}
+ ]},
+ {name:'Data pipelines',blurb:'Getting data from A to B so that a re-run never makes a mess.',items:[
+  {name:'Elasticsearch ingestion',c1:'#2a6fb0',c2:'#14305a',pts:['Three restartable paths into Elasticsearch: tailed logs, Oracle over JDBC, and Parquet on HDFS via Spark SQL','Tracks byte offsets and row IDs so each path resumes where it stopped','Deterministic document IDs, so re-runs overwrite instead of duplicating'],tags:['Elasticsearch','Spark','Oracle'],note:'Built at PCS Security on a two-node Linux lab.'},
+  {name:'Job posting pipeline',c1:'#d0602a',c2:'#5a2010',pts:['Pulls postings from Greenhouse, Lever, Ashby and careers.gov.sg','Normalises four response shapes into one record','Dedupes on a composite ID so repeat polls never re-notify','Runs on cron on an Azure VM and sends matches to Telegram'],tags:['Python','SQLite','Azure'],url:'https://github.com/xylonc/intern-diana-jones'}
+ ]},
+ {name:'Web apps',blurb:'Modelling a real business process in code.',items:[
+  {name:'Service Management System',c1:'#1f7a6a',c2:'#0e3a34',pts:['Django prototype for a Singapore field-service SME, from service report to invoice','Report lifecycle as a six-state machine; illegal transitions are rejected in one place','Default-deny access control, so technicians only ever see their own reports'],tags:['Django','PostgreSQL'],url:'https://github.com/xylonc/timesheet-automation'}
+ ]}
+];
+let k=0;
+const card=p=>{k++;const d=String(k).padStart(2,'0');return `<article class="pn" style="--c1:${p.c1};--c2:${p.c2}">
+<div class="strip"><span class="den">${d}</span><span class="serial">XC ${d}0 2026</span></div>
+<div class="body"><h3>${p.name}</h3><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
+<div class="meta">${p.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+${p.url?`<a class="more" href="${p.url}">View on GitHub</a>`:`<p class="muted small" style="margin:0">${p.note}</p>`}</div></article>`};
+$('#groups').innerHTML=groups.map(g=>`<div class="grp"><div><h3>${g.name}</h3><p class="muted" style="margin-top:10px">${g.blurb}</p></div><div class="cards">${g.items.map(card).join('')}</div></div>`).join('');
+
+/* stamps */
+const scene=(k)=>{
+ if(k==0)return`<svg viewBox="0 0 160 200"><rect width="160" height="200" fill="#2c1450"/><circle cx="122" cy="40" r="16" fill="#ffe9b0"/><circle cx="116" cy="36" r="14" fill="#2c1450"/>${[...Array(14)].map((_,i)=>`<circle cx="${(i*37)%150+5}" cy="${(i*53)%90+8}" r="1.3" fill="#e7d9fb"/>`).join('')}<rect x="28" y="112" width="104" height="62" rx="5" fill="#bca6e6"/><rect x="34" y="118" width="92" height="50" rx="2" fill="#140a22"/><rect x="40" y="126" width="46" height="4" fill="#ff5a36"/><rect x="40" y="136" width="66" height="4" fill="#8ff0c2"/><rect x="40" y="146" width="34" height="4" fill="#e7d9fb"/><path d="M14 174h132l-10 12H24z" fill="#8a76b8"/></svg>`;
+ if(k==1)return`<svg viewBox="0 0 160 200"><rect width="160" height="200" fill="#1d2f5a"/><rect y="150" width="160" height="50" fill="#163a2c"/><path d="M0 150 40 92 70 130 100 80 160 150z" fill="#24456e"/><path d="M28 168 64 112 100 168z" fill="#ff5a36"/><path d="M64 112 100 168H82z" fill="#c23a1e"/><path d="M58 168 64 146 70 168z" fill="#140a22"/><path d="M116 172q8-22 14 0z" fill="#ffb347"/><path d="M119 172q5-12 8 0z" fill="#fff0a8"/><rect x="108" y="172" width="30" height="4" rx="2" fill="#6b4a2a"/></svg>`;
+ return`<svg viewBox="0 0 160 200"><rect width="160" height="200" fill="#ffb39f"/><rect y="132" width="160" height="68" fill="#c23a1e"/>${[0,1,2,3].map(i=>`<path d="M${-10+i*44} 200 L${30+i*44} 132" stroke="#fff" stroke-width="2" opacity=".7"/>`).join('')}<circle cx="96" cy="58" r="10" fill="#2c1450"/><path d="M94 70 78 104 96 112 88 140M84 84l22 10 12-8M80 100l-20 6" stroke="#2c1450" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="128" cy="68" rx="15" ry="5" fill="#fff" transform="rotate(-14 128 68)"/><ellipse cx="128" cy="67" rx="9" ry="2.5" fill="none" stroke="#c23a1e" stroke-width="1.5" transform="rotate(-14 128 67)"/></svg>`;
+};
+const caps=['Hackathon, 2 a.m.','Group leader at camp','Ultimate frisbee'];
+const stamps=$('#stamps');
+stamps.innerHTML=caps.map((c,i)=>`<button class="stamp" aria-pressed="false">${scene(i)}<span>${c}</span></button>`).join('');
+stamps.addEventListener('click',e=>{const b=e.target.closest('.stamp');if(!b)return;const on=!b.classList.contains('up');stamps.querySelectorAll('.stamp').forEach(s=>{s.classList.remove('up');s.setAttribute('aria-pressed','false')});if(on){b.classList.add('up');b.setAttribute('aria-pressed','true')}});
+
+/* ledger toy */
+const L={bal:{Wallet:200,Merchant:0},entries:[],resp:{},n:0,last:null,fresh:0};
+const money=v=>(v<0?'−':'')+'S$'+Math.abs(v).toFixed(2);
+const logEl=$('#log');
+const log=h=>{const li=document.createElement('li');li.innerHTML=h;logEl.prepend(li);while(logEl.children.length>8)logEl.lastChild.remove()};
+function post(key){
+ if(L.resp[key]){return {replay:true,...L.resp[key]}}
+ let r;
+ if(L.bal.Wallet<25){r={status:'422',msg:'insufficient funds'}}
+ else{L.bal.Wallet-=25;L.bal.Merchant+=25;L.entries.push({key,acc:'Wallet',amt:-25},{key,acc:'Merchant',amt:25});L.fresh=2;r={status:'201',msg:'created'}}
+ L.resp[key]=r;return {replay:false,...r};
+}
+function render(){
+ $('#bW').textContent='S$'+L.bal.Wallet;$('#bM').textContent='S$'+L.bal.Merchant;
+ const sum=L.entries.reduce((a,e)=>a+e.amt,0);
+ $('#inv').textContent=sum.toFixed(2)+(sum===0?' ✓ balanced':' ✗ off');
+ const rows=L.entries.slice(-6).reverse();
+ $('#rows').innerHTML=rows.length?rows.map((e,i)=>`<tr class="${i<L.fresh&&!reduce?'new':''}"><td>${e.key}</td><td>${e.acc}</td><td class="n">${money(e.amt)}</td></tr>`).join(''):'<tr><td colspan="3">No entries yet. Send a transfer.</td></tr>';
+ L.fresh=0;
+}
+function send(){L.n++;const key='tx-'+String(L.n).padStart(3,'0');L.last=key;const r=post(key);log(`<b>${key}</b> → ${r.status} ${r.msg}${r.status==='201'?', 2 entries posted':''}`);render()}
+function retry(){if(!L.last){log('Nothing to retry yet.');return}const r=post(L.last);log(`<b>${L.last}</b> retried → ${r.status} ${r.msg} <em>(replayed, nothing posted)</em>`);render()}
+function storm(){
+ L.n++;const key='tx-'+String(L.n).padStart(3,'0');L.last=key;
+ let wins=0;for(let i=0;i<5;i++){const r=post(key);if(!r.replay)wins++}
+ log(`<b>${key}</b> sent 5 times at once → 1 insert won, <em>4 hit 23505 and replayed</em>`);render();
+}
+$('#send').onclick=send;$('#retry').onclick=retry;$('#storm').onclick=storm;
+$('#reset').onclick=()=>{Object.assign(L,{bal:{Wallet:200,Merchant:0},entries:[],resp:{},n:0,last:null,fresh:0});logEl.innerHTML='';log('Books reset.');render()};
+send();retry();
+
+/* note: scroll turn, drag spin, tap flip */
+const note=$('#note');let base=0,drag=0,flip=0,sx=null,moved=false;
+const apply=()=>{const ry=-16+base*34+drag+flip,rx=8-base*12;note.style.setProperty('--ry',ry+'deg');note.style.setProperty('--rx',rx+'deg');note.querySelector('.win').style.setProperty('--f',ry*3)};
+note.addEventListener('pointerdown',e=>{sx=e.clientX;moved=false;note.classList.add('drag');note.setPointerCapture(e.pointerId)});
+note.addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;drag=dx*.45;apply()});
+const end=()=>{if(sx===null)return;note.classList.remove('drag');sx=null;if(!moved){flip=flip?0:180}else{const t=-16+base*34+drag+flip;flip=Math.round((t+16-base*34)/180)*180;drag=0}note.style.transition=reduce?'none':'transform .6s cubic-bezier(.2,.8,.2,1)';apply();setTimeout(()=>note.style.transition='',650)};
+note.addEventListener('pointerup',end);note.addEventListener('pointercancel',end);
+note.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip=flip?0:180;apply()}});
+
+/* scroll: note turn + status rail */
+const fill=$('#fill'),hero=$('#top');
+const links=[...document.querySelectorAll('#stages a')];
+const secs=links.map(a=>document.getElementById(a.dataset.s));
+let ticking=false;
+function onScroll(){
+ ticking=false;
+ const y=scrollY,h=hero.offsetHeight;
+ if(!reduce){base=Math.min(1,Math.max(0,y/h));if(sx===null)apply()}
+ const max=document.documentElement.scrollHeight-innerHeight;
+ fill.style.width=(max>0?Math.min(100,y/max*100):0)+'%';
+ let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=i});
+ links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);
+onScroll();apply();
+}
+</script>
+</body>
+</html>
