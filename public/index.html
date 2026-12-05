@@ -142,13 +142,14 @@ tr.new td{animation:post .9s ease-out}
 :root:not([data-theme=light]) .xp article{border-color:light-dark(var(--plum2),#b48cf0)}
 /* off the clock */
 .off{background:light-dark(#e3d6f5,#1b0f2e)}
-.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,32px);margin-top:28px}
-.stamp{background:#fff;padding:10px 10px 14px;border:0;border-radius:0;min-height:0;cursor:pointer;color:#22123a;text-align:left;font-weight:500;transition:transform .35s cubic-bezier(.2,.9,.3,1.3);-webkit-mask:radial-gradient(circle 6px at 6px 6px,transparent 98%,#000) -6px -6px/14px 14px;mask:radial-gradient(circle 6px at 6px 6px,transparent 98%,#000) -6px -6px/14px 14px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin-top:28px;max-width:760px}
+.stamp{--hole:light-dark(#e3d6f5,#1b0f2e);background-color:#fff;background-image:radial-gradient(circle,var(--hole) 3.5px,transparent 4px);background-size:14px 14px;background-position:-7px -7px;padding:9px;border:0;border-radius:0;min-height:0;cursor:pointer;color:#22123a;text-align:left;font-weight:500;transition:transform .35s cubic-bezier(.2,.9,.3,1.3);filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.stamp .paper{display:block;background:#fff;padding:6px 6px 4px}
 .stamp:nth-child(1){transform:rotate(-3deg)}.stamp:nth-child(2){transform:rotate(2deg) translateY(10px)}.stamp:nth-child(3){transform:rotate(-1.5deg)}
 .stamp.up{transform:rotate(0) scale(1.06) translateY(-8px);z-index:2;position:relative}
-.stamp:hover{background:#fff}
-.stamp svg{display:block;width:100%;aspect-ratio:4/5;height:auto}
-.stamp span{display:block;padding:10px 4px 0;font-size:15px}
+.stamp:hover{background-color:#fff}
+.stamp img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#d9c6f4}
+.stamp .cap{display:block;padding:10px 4px 6px;font-size:15px}
 footer{background:var(--plum);color:#f1eafb}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
 .receipt{font-variant-numeric:tabular-nums;border-top:1.5px dashed rgba(241,234,251,.4);padding-top:14px;display:grid;gap:6px;font-size:16px}
@@ -293,8 +294,9 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);ga
 <section class="band off" id="off" data-stage="off">
   <div class="wrap">
     <h2>Off the clock</h2>
-    <p class="muted" style="margin-top:12px">Tap a stamp to pick it up. Illustrations stand in until real photos go here.</p>
+    <p class="muted" style="margin-top:12px">Tap a stamp to pick it up.</p>
     <div class="stamps" id="stamps"></div>
+    <p class="muted small" style="margin-top:28px">KE7 photo by KE Vision, King Edward VII Hall.</p>
   </div>
 </section>
 
@@ -343,14 +345,9 @@ ${p.url?`<a class="more" href="${p.url}">View on GitHub</a>`:`<p class="muted sm
 $('#groups').innerHTML=groups.map(g=>`<div class="grp"><div><h3>${g.name}</h3><p class="muted" style="margin-top:10px">${g.blurb}</p></div><div class="cards">${g.items.map(card).join('')}</div></div>`).join('');
 
 /* stamps */
-const scene=(k)=>{
- if(k==0)return`<svg viewBox="0 0 160 200"><rect width="160" height="200" fill="#2c1450"/><circle cx="122" cy="40" r="16" fill="#ffe9b0"/><circle cx="116" cy="36" r="14" fill="#2c1450"/>${[...Array(14)].map((_,i)=>`<circle cx="${(i*37)%150+5}" cy="${(i*53)%90+8}" r="1.3" fill="#e7d9fb"/>`).join('')}<rect x="28" y="112" width="104" height="62" rx="5" fill="#bca6e6"/><rect x="34" y="118" width="92" height="50" rx="2" fill="#140a22"/><rect x="40" y="126" width="46" height="4" fill="#ff5a36"/><rect x="40" y="136" width="66" height="4" fill="#8ff0c2"/><rect x="40" y="146" width="34" height="4" fill="#e7d9fb"/><path d="M14 174h132l-10 12H24z" fill="#8a76b8"/></svg>`;
- if(k==1)return`<svg viewBox="0 0 160 200"><rect width="160" height="200" fill="#1d2f5a"/><rect y="150" width="160" height="50" fill="#163a2c"/><path d="M0 150 40 92 70 130 100 80 160 150z" fill="#24456e"/><path d="M28 168 64 112 100 168z" fill="#ff5a36"/><path d="M64 112 100 168H82z" fill="#c23a1e"/><path d="M58 168 64 146 70 168z" fill="#140a22"/><path d="M116 172q8-22 14 0z" fill="#ffb347"/><path d="M119 172q5-12 8 0z" fill="#fff0a8"/><rect x="108" y="172" width="30" height="4" rx="2" fill="#6b4a2a"/></svg>`;
- return`<svg viewBox="0 0 160 200"><rect width="160" height="200" fill="#ffb39f"/><rect y="132" width="160" height="68" fill="#c23a1e"/>${[0,1,2,3].map(i=>`<path d="M${-10+i*44} 200 L${30+i*44} 132" stroke="#fff" stroke-width="2" opacity=".7"/>`).join('')}<circle cx="96" cy="58" r="10" fill="#2c1450"/><path d="M94 70 78 104 96 112 88 140M84 84l22 10 12-8M80 100l-20 6" stroke="#2c1450" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="128" cy="68" rx="15" ry="5" fill="#fff" transform="rotate(-14 128 68)"/><ellipse cx="128" cy="67" rx="9" ry="2.5" fill="none" stroke="#c23a1e" stroke-width="1.5" transform="rotate(-14 128 67)"/></svg>`;
-};
-const caps=['Hackathon, 2 a.m.','Group leader at camp','Ultimate frisbee'];
+const shots=[{src:'photos/ke7.jpg',cap:'Hall ultimate with KE7'},{src:'photos/frisbee.jpg',cap:'Ultimate outside of hall'}];
 const stamps=$('#stamps');
-stamps.innerHTML=caps.map((c,i)=>`<button class="stamp" aria-pressed="false">${scene(i)}<span>${c}</span></button>`).join('');
+stamps.innerHTML=shots.map(p=>`<button class="stamp" aria-pressed="false"><span class="paper"><img src="${p.src}" alt="${p.cap}" width="800" height="1000" loading="lazy"><span class="cap">${p.cap}</span></span></button>`).join('');
 stamps.addEventListener('click',e=>{const b=e.target.closest('.stamp');if(!b)return;const on=!b.classList.contains('up');stamps.querySelectorAll('.stamp').forEach(s=>{s.classList.remove('up');s.setAttribute('aria-pressed','false')});if(on){b.classList.add('up');b.setAttribute('aria-pressed','true')}});
 
 /* ledger toy */
