@@ -144,7 +144,7 @@ tr.new td{animation:post .9s ease-out}
 .off{background:light-dark(#e3d6f5,#1b0f2e)}
 .stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin-top:28px;max-width:760px}
 .stamp{--hole:light-dark(#e3d6f5,#1b0f2e);background-color:#fff;background-image:radial-gradient(circle,var(--hole) 3.5px,transparent 4px);background-size:14px 14px;background-position:-7px -7px;padding:9px;border:0;border-radius:0;min-height:0;cursor:pointer;color:#22123a;text-align:left;font-weight:500;transition:transform .35s cubic-bezier(.2,.9,.3,1.3);filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
-.stamp .paper{display:block;background:#fff;padding:6px 6px 4px}
+.stamp .paper{display:block;background:#fff;padding:6px}
 .stamp:nth-child(1){transform:rotate(-3deg)}.stamp:nth-child(2){transform:rotate(2deg) translateY(10px)}.stamp:nth-child(3){transform:rotate(-1.5deg)}
 .stamp.up{transform:rotate(0) scale(1.06) translateY(-8px);z-index:2;position:relative}
 .stamp:hover{background-color:#fff}
@@ -296,7 +296,6 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);ga
     <h2>Off the clock</h2>
     <p class="muted" style="margin-top:12px">Tap a stamp to pick it up.</p>
     <div class="stamps" id="stamps"></div>
-    <p class="muted small" style="margin-top:28px">KE7 photo by KE Vision, King Edward VII Hall.</p>
   </div>
 </section>
 
@@ -345,9 +344,9 @@ ${p.url?`<a class="more" href="${p.url}">View on GitHub</a>`:`<p class="muted sm
 $('#groups').innerHTML=groups.map(g=>`<div class="grp"><div><h3>${g.name}</h3><p class="muted" style="margin-top:10px">${g.blurb}</p></div><div class="cards">${g.items.map(card).join('')}</div></div>`).join('');
 
 /* stamps */
-const shots=[{src:'photos/ke7.jpg',cap:'Hall ultimate with KE7'},{src:'photos/frisbee.jpg',cap:'Ultimate outside of hall'}];
+const shots=[{src:'photos/ke7.jpg',cap:'Playing ultimate with King Edward VII Hall'},{src:'photos/frisbee.jpg',cap:'Playing ultimate frisbee'}];
 const stamps=$('#stamps');
-stamps.innerHTML=shots.map(p=>`<button class="stamp" aria-pressed="false"><span class="paper"><img src="${p.src}" alt="${p.cap}" width="800" height="1000" loading="lazy"><span class="cap">${p.cap}</span></span></button>`).join('');
+stamps.innerHTML=shots.map(p=>`<button class="stamp" aria-pressed="false"><span class="paper"><img src="${p.src}" alt="${p.cap}" width="800" height="1000" loading="lazy"></span></button>`).join('');
 stamps.addEventListener('click',e=>{const b=e.target.closest('.stamp');if(!b)return;const on=!b.classList.contains('up');stamps.querySelectorAll('.stamp').forEach(s=>{s.classList.remove('up');s.setAttribute('aria-pressed','false')});if(on){b.classList.add('up');b.setAttribute('aria-pressed','true')}});
 
 /* ledger toy */
