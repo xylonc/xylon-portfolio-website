@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://xylonchan.chanycxylon.workers.dev/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Xylon Chan, with a purple specimen banknote">
+<meta property="og:image:alt" content="Xylon Chan, Computer Engineering at NUS, on a purple name card">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2c1450">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +24,8 @@
 <style>
 /* VOICE occasion: a personal site that feels like a made object, playful but exact
    IDEA a Singapore polymer banknote, and the life of a payment: authorised, cleared, settled, reconciled
-   PICTURE a 3D specimen note with a foil window that turns as you scroll and spins when dragged; a live toy ledger below
-   COLOUR plum note field, lilac paper, vermilion accent, holographic foil only in the window
+   PICTURE a 3D name card with foil details that turns as you scroll, spins when dragged and flips to contact details; a live toy ledger below
+   COLOUR plum card, lilac paper, vermilion accent, holographic foil only on the monogram and rule
    TYPE Bodoni Moda for engraved numerals and names, Hanken Grotesk for text
    LAYOUT laptop: huge name across the top, note full width beneath; phone: name, line, note, then sections stacked */
 :root{color-scheme:light dark;--bg:light-dark(#efe7f8,#130a20);--ink:light-dark(#22123a,#f1eafb);--muted:light-dark(#5b4a75,#bcabd6);--card:light-dark(#fff,#1e1232);--rule:light-dark(rgba(34,18,58,.14),rgba(241,234,251,.14));--plum:#2c1450;--plum2:#4a2585;--acc:#ff5a36;--ok:light-dark(#0f7a52,#5fe0a6)}
@@ -67,17 +67,31 @@ button.solid{background:var(--acc);border-color:var(--acc);color:#1a0a10}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(241,234,251,.5);text-decoration:none;font-weight:600}
 .links a.go{background:var(--acc);border-color:var(--acc);color:#1a0a10}
 .stage{perspective:1400px;display:grid;place-items:center;padding:clamp(28px,5vw,64px) 0 8px}
-.note{--rx:8deg;--ry:-16deg;position:relative;width:min(640px,100%);aspect-ratio:2.05/1;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.note{--rx:8deg;--ry:-16deg;--f:0;--s:0;position:relative;width:min(560px,100%);aspect-ratio:1.75/1;container-type:inline-size;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .note.drag{cursor:grabbing}
-.face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.18)}
-.front{background:repeating-radial-gradient(circle at 78% 50%,transparent 0 5px,rgba(255,255,255,.07) 5px 6px),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px),linear-gradient(120deg,#5a2ea0,#3a1a6b 55%,#2a1050)}
-.back{transform:rotateY(180deg);background:repeating-linear-gradient(65deg,rgba(255,255,255,.06) 0 1px,transparent 1px 8px),linear-gradient(120deg,#e9dcfb,#cdb6f0);color:#22123a;padding:5% 6%;display:grid;grid-template-rows:auto 1fr auto;gap:6px}
-.face svg{position:absolute;inset:0;width:100%;height:100%}
-.win{position:absolute;left:5%;top:14%;width:20%;height:72%;border-radius:40% 40% 12px 12px;background:conic-gradient(from calc(var(--f,0) * 1deg),#9ff2ff,#f5b8ff,#fff0a8,#a8ffd6,#b5c3ff,#9ff2ff);opacity:.85;mix-blend-mode:screen;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
-.back h3{font-size:clamp(16px,3vw,26px)}
-.back ul{margin:0;padding-left:18px;font-size:clamp(13px,1.9vw,16px);line-height:1.35}
-.back .ser{font:500 clamp(13px,1.6vw,14px) "Bodoni Moda",serif;display:flex;justify-content:space-between}
-.hint{text-align:center;font-size:14px;opacity:.75;margin-top:18px}
+.face{position:absolute;inset:0;border-radius:3.5cqi;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.16);padding:7cqi 7.5cqi;display:grid}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%);background-size:260% 100%;background-position:calc(50% + var(--s) * 1.6%) 0}
+.foil{background:conic-gradient(from calc(var(--f) * 1deg),#9ff2ff,#f5b8ff,#fff0a8,#a8ffd6,#b5c3ff,#9ff2ff)}
+.front{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),radial-gradient(130% 150% at 0% 0%,#4b2490,#2a1248 60%,#1d0b36);color:#f1eafb;grid-template:auto 1fr auto/minmax(0,1fr) auto}
+.mono{grid-area:1/1;justify-self:start;width:15cqi;height:15cqi;border-radius:50%;padding:1.5px}
+.mono span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2f1452;font:700 6.4cqi/1 "Bodoni Moda",serif}
+.mono span b{background:inherit;background:conic-gradient(from calc(var(--f) * 1deg),#9ff2ff,#f5b8ff,#fff0a8,#a8ffd6,#b5c3ff,#9ff2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ftag{grid-area:1/2;text-align:right;font-size:clamp(12px,3.1cqi,15px);line-height:1.5;color:#d9c9f2}
+.who{grid-area:3/1/4/3}
+.who i{display:block;width:22cqi;height:2px;margin-bottom:3.2cqi;border-radius:2px}
+.who b{display:block;font:500 clamp(30px,10.5cqi,58px)/.95 "Bodoni Moda",serif;letter-spacing:-.03em}
+.who span{display:block;margin-top:2.2cqi;font-size:clamp(13px,3.4cqi,17px);color:#e7d9fb}
+.back{transform:rotateY(180deg);background:repeating-linear-gradient(0deg,rgba(34,18,58,.03) 0 1px,transparent 1px 3px),linear-gradient(120deg,#f3ecfd,#d9c6f4);color:#22123a;grid-template-rows:auto 1fr auto;gap:2cqi}
+.back h3{font:600 clamp(18px,5.4cqi,28px)/1 "Bodoni Moda",serif}
+.ctc{display:grid;align-content:center;gap:1.4cqi;margin:0}
+.ctc div{display:grid;grid-template-columns:clamp(62px,17cqi,92px) minmax(0,1fr);gap:8px;align-items:baseline}
+.ctc dt{font-size:clamp(12px,3cqi,14px);color:#5b4a75}
+.ctc dd{margin:0;font-size:clamp(13px,3.5cqi,17px);overflow-wrap:anywhere}
+.ctc a{font-weight:600;text-decoration-color:rgba(34,18,58,.3)}
+.bfoot{display:flex;justify-content:space-between;gap:8px;font-size:clamp(12px,3cqi,14px);color:#5b4a75}
+.flipbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:20px;font-size:14px}
+.flipbar span{opacity:.75}
+.hero button{color:#f1eafb;border-color:rgba(241,234,251,.5)}
 /* now */
 .now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
 .rows{border-top:1.5px solid var(--ink)}
@@ -170,35 +184,25 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);ga
       </div>
     </div>
     <div class="stage">
-      <div class="note" id="note" role="button" tabindex="0" aria-label="Specimen note. Tap or press Enter to flip it over.">
+      <div class="note" id="note">
         <div class="face front">
-          <svg viewBox="0 0 640 312" preserveAspectRatio="none" aria-hidden="true">
-            <g fill="none" stroke="rgba(255,255,255,.22)">
-              <ellipse cx="420" cy="160" rx="96" ry="112"/><ellipse cx="420" cy="160" rx="84" ry="100"/><ellipse cx="420" cy="160" rx="72" ry="88" stroke-dasharray="2 4"/>
-            </g>
-            <ellipse cx="420" cy="160" rx="66" ry="82" fill="rgba(255,255,255,.08)"/>
-            <text x="420" y="182" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="66" font-weight="600" fill="#f1eafb">XC</text>
-            <text x="190" y="52" font-family="Hanken Grotesk,sans-serif" font-size="20" fill="#e7d9fb" opacity=".9">Specimen · not legal tender</text>
-            <text x="190" y="268" font-family="Bodoni Moda,serif" font-size="22" fill="#f1eafb">Backend · Data · Security</text>
-            <text x="606" y="74" text-anchor="end" font-family="Bodoni Moda,serif" font-size="58" font-weight="700" fill="#ffb39f">0.00</text>
-            <text x="606" y="98" text-anchor="end" font-family="Hanken Grotesk,sans-serif" font-size="14" fill="#e7d9fb">unreconciled difference</text>
-            <text x="606" y="280" text-anchor="end" font-family="Bodoni Moda,serif" font-size="17" fill="#e7d9fb" letter-spacing="1">XC 000 2027</text>
-          </svg>
-          <div class="win"></div>
+          <div class="mono foil"><span><b>XC</b></span></div>
+          <div class="ftag">Backend · Data · Security</div>
+          <div class="who"><i class="foil"></i><b>Xylon Chan</b><span>Computer Engineering, NUS</span></div>
         </div>
-        <div class="face back">
-          <h3>Currently in circulation</h3>
-          <ul>
-            <li>Year 3 Computer Engineering, NUS</li>
-            <li>Extending my Go payment ledger</li>
-            <li>Building a database from scratch</li>
-            <li>Open to software engineering roles</li>
-          </ul>
-          <div class="ser"><span>Xylon Chan</span><span>XC 000 2027</span></div>
+        <div class="face back" id="back" inert>
+          <h3>Get in touch</h3>
+          <dl class="ctc">
+            <div><dt>Email</dt><dd><a href="mailto:chanycxylon@gmail.com">chanycxylon@gmail.com</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/xylon-chan-yc">in/xylon-chan-yc</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/xylonc">github.com/xylonc</a></dd></div>
+            <div><dt>Resume</dt><dd><a href="resume.pdf">resume.pdf</a></dd></div>
+          </dl>
+          <div class="bfoot"><span>Open to software engineering roles</span><span>Singapore</span></div>
         </div>
       </div>
     </div>
-    <p class="hint">Drag the note to spin it, or tap to flip it over.</p>
+    <div class="flipbar"><button id="flip" aria-pressed="false">Flip card</button><span>or drag it to spin</span></div>
   </div>
 </header>
 
@@ -380,14 +384,16 @@ $('#send').onclick=send;$('#retry').onclick=retry;$('#storm').onclick=storm;
 $('#reset').onclick=()=>{Object.assign(L,{bal:{Wallet:200,Merchant:0},entries:[],resp:{},n:0,last:null,fresh:0});logEl.innerHTML='';log('Books reset.');render()};
 send();retry();
 
-/* note: scroll turn, drag spin, tap flip */
-const note=$('#note');let base=0,drag=0,flip=0,sx=null,moved=false;
-const apply=()=>{const ry=-16+base*34+drag+flip,rx=8-base*12;note.style.setProperty('--ry',ry+'deg');note.style.setProperty('--rx',rx+'deg');note.querySelector('.win').style.setProperty('--f',ry*3)};
-note.addEventListener('pointerdown',e=>{sx=e.clientX;moved=false;note.classList.add('drag');note.setPointerCapture(e.pointerId)});
+/* card: scroll turn, drag spin, tap flip */
+const note=$('#note'),backEl=$('#back'),flipBtn=$('#flip');let base=0,drag=0,flip=0,sx=null,moved=false;
+const apply=()=>{const ry=-16+base*34+drag+flip,rx=8-base*12;note.style.setProperty('--ry',ry+'deg');note.style.setProperty('--rx',rx+'deg');note.style.setProperty('--f',ry*3);note.style.setProperty('--s',Math.max(-40,Math.min(40,ry-flip)))};
+const side=()=>{const b=Math.abs(Math.round(flip/180))%2===1;backEl.inert=!b;flipBtn.setAttribute('aria-pressed',b)};
+const animate=()=>{note.style.transition=reduce?'none':'transform .6s cubic-bezier(.2,.8,.2,1)';apply();side();setTimeout(()=>note.style.transition='',650)};
+note.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;sx=e.clientX;moved=false;note.classList.add('drag');note.setPointerCapture(e.pointerId)});
 note.addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;drag=dx*.45;apply()});
-const end=()=>{if(sx===null)return;note.classList.remove('drag');sx=null;if(!moved){flip=flip?0:180}else{const t=-16+base*34+drag+flip;flip=Math.round((t+16-base*34)/180)*180;drag=0}note.style.transition=reduce?'none':'transform .6s cubic-bezier(.2,.8,.2,1)';apply();setTimeout(()=>note.style.transition='',650)};
+const end=()=>{if(sx===null)return;note.classList.remove('drag');sx=null;if(!moved){flip+=180}else{flip=Math.round((drag+flip)/180)*180;drag=0}animate()};
 note.addEventListener('pointerup',end);note.addEventListener('pointercancel',end);
-note.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip=flip?0:180;apply()}});
+flipBtn.onclick=()=>{flip+=180;animate()};
 
 /* scroll: note turn + status rail */
 const fill=$('#fill'),hero=$('#top');
