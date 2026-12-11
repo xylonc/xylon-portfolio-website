@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og image source</title>
+<!--
+  Source for public/og.jpg (the link preview image).
+  Lives in tools/, outside public/, so it is never deployed.
+  To regenerate: open this file in Chrome, DevTools (F12) > Ctrl+Shift+P > "Capture node screenshot"
+  with the #og element selected. Then save it as public/og-v2.jpg (bump the number each time).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#888;display:grid;place-items:start}
+#og{width:1200px;height:630px;overflow:hidden;position:relative;box-sizing:border-box;padding:84px 72px 64px;
+  background:radial-gradient(120% 90% at 80% 10%,#4a2585,#2c1450 60%);color:#f1eafb;
+  font:24px/1.45 "Hanken Grotesk",system-ui,sans-serif;display:grid;grid-template-columns:560px 1fr;align-items:center}
+.l{align-self:stretch;display:flex;flex-direction:column}
+h1{margin:0;font:500 132px/.86 "Bodoni Moda",Georgia,serif;letter-spacing:-.035em}
+h1 i{font-weight:400;display:block;padding-left:28px}
+.lede{margin:34px 0 0;font-size:27px;max-width:21em;text-wrap:balance}
+.lede b{color:#ffb39f;font-weight:600}
+.nav{margin-top:auto;font-size:20px;color:#bcabd6}
+.stage{perspective:1400px;display:grid;place-items:center;margin-right:-40px}
+.note{width:520px;aspect-ratio:1.75/1;container-type:inline-size;transform:rotateX(8deg) rotateY(-18deg) rotateZ(-2deg);transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:3.5cqi;overflow:hidden;padding:7cqi 7.5cqi;display:grid;
+  box-shadow:0 40px 70px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.16);
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),radial-gradient(130% 150% at 0% 0%,#4b2490,#2a1248 60%,#1d0b36);
+  grid-template:auto 1fr auto/minmax(0,1fr) auto}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.13) 50%,transparent 60%)}
+.foil{background:conic-gradient(from 40deg,#9ff2ff,#f5b8ff,#fff0a8,#a8ffd6,#b5c3ff,#9ff2ff)}
+.mono{grid-area:1/1;width:15cqi;height:15cqi;border-radius:50%;padding:1.5px}
+.mono span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2f1452;font:700 6.4cqi/1 "Bodoni Moda",serif}
+.mono b{background:conic-gradient(from 40deg,#9ff2ff,#f5b8ff,#fff0a8,#a8ffd6,#b5c3ff,#9ff2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ftag{grid-area:1/2;text-align:right;font-size:3.1cqi;color:#d9c9f2}
+.who{grid-area:3/1/4/3}
+.who i{display:block;width:22cqi;height:2px;margin-bottom:3.2cqi;border-radius:2px}
+.who b{display:block;font:500 10.5cqi/.95 "Bodoni Moda",serif;letter-spacing:-.03em}
+.who span{display:block;margin-top:2.2cqi;font-size:3.4cqi;color:#e7d9fb}
+</style>
+</head>
+<body>
+<div id="og">
+  <div class="l">
+    <h1>Xylon <i>Chan</i></h1>
+    <p class="lede">Year 3 Computer Engineering at NUS. I like building <b>reliable software that has to be right</b>.</p>
+    <div class="nav">Now · Projects · Experience · Life</div>
+  </div>
+  <div class="stage">
+    <div class="note">
+      <div class="face">
+        <div class="mono foil"><span><b>XC</b></span></div>
+        <div class="ftag">Backend · Data · Security</div>
+        <div class="who"><i class="foil"></i><b>Xylon Chan</b><span>Computer Engineering, NUS</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
