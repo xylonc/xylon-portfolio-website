@@ -308,7 +308,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);ga
       <div class="links"><a class="go" href="resume.pdf">Resume (PDF)</a><a href="https://www.linkedin.com/in/xylon-chan-yc">LinkedIn</a><a href="https://github.com/xylonc">GitHub</a></div>
     </div>
     <div class="receipt" aria-label="Summary">
-      <div><span>Projects</span><span>6</span></div>
+      <div><span>Projects</span><span>7</span></div>
       <div><span>Internships</span><span>1</span></div>
       <div><span>Certifications</span><span>1</span></div>
       <div class="tot"><span>Balance</span><span>Reconciled ✓</span></div>
@@ -324,12 +324,15 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* projects */
 const groups=[
  {name:'Agentic AI',blurb:'AI for security work, kept in a sandbox and checked before a human signs off.',items:[
-  {name:'DBGuardAI',c1:'#b0306a',c2:'#4a1240',pts:['Checks a PostgreSQL database against the CIS benchmark','Trials each fix in a sandbox, and an LLM flags the operational risk before a DBA signs off','Every check quotes its CIS pass condition and is pinned to a hash of the source text, so outdated checks are rejected','Estimated to cut manual hardening from three working days to one'],tags:['PostgreSQL','LLM','Security'],note:'Built at PCS Security; the code now lives with the company.'},
+  {name:'DBGuardAI',c1:'#b0306a',c2:'#4a1240',pts:['Checks a PostgreSQL database against the CIS benchmark','Trials each fix in a sandbox, and an LLM flags the operational risk before a DBA signs off','Every check quotes its CIS pass condition and is pinned to a hash of the source text, so outdated checks are rejected','Estimated to cut manual hardening from three working days to one','Built with a fellow intern at PCS Security; the repo is the code at handover, shared with PCS\'s permission'],tags:['PostgreSQL','LLM','Security'],url:'https://github.com/xylonc/DBGuardAI'},
   {name:'Yamly',c1:'#7a2fb0',c2:'#2e1050',pts:['Air-gapped agent system that ingests GitHub vulnerability scan reports','Spins up a sandbox with the reported code and attempts the exploit, so findings are confirmed by running them','A LangGraph blue agent patches, the sandbox re-runs the exploit, and it loops until the patch holds'],tags:['LangGraph','Agents','Security'],note:'Built with a team at the PCS internal hackathon.'}
  ]},
  {name:'Data pipelines',blurb:'Getting data from A to B so that a re-run never makes a mess.',items:[
   {name:'Elasticsearch ingestion',c1:'#2a6fb0',c2:'#14305a',pts:['Three restartable paths into Elasticsearch: tailed logs, Oracle over JDBC, and Parquet on HDFS via Spark SQL','Tracks byte offsets and row IDs so each path resumes where it stopped','Deterministic document IDs, so re-runs overwrite instead of duplicating'],tags:['Elasticsearch','Spark','Oracle'],note:'Built at PCS Security on a two-node Linux lab.'},
   {name:'Job posting pipeline',c1:'#d0602a',c2:'#5a2010',pts:['Pulls postings from Greenhouse, Lever, Ashby and careers.gov.sg','Normalises four response shapes into one record','Dedupes on a composite ID so repeat polls never re-notify','Runs on cron on an Azure VM and sends matches to Telegram'],tags:['Python','SQLite','Azure'],url:'https://github.com/xylonc/intern-diana-jones'}
+ ]},
+ {name:'Forecasting',blurb:'Getting the method right before trusting the number.',items:[
+  {name:'Time-series forecasting',c1:'#8a6a1f',c2:'#3a2c0c',pts:['ARIMA pipeline for equity prices: load, transform, fit, evaluate, plot','Models log returns rather than prices, and checks stationarity with an ADF test instead of assuming it','Turns predicted returns back into prices for the forecast plot','Next: wire in the walk-forward validator and a naive baseline, so the error number measures real skill'],tags:['Python','statsmodels','pandas'],url:'https://github.com/xylonc/Time-series-forecasting-system'}
  ]},
  {name:'Web apps',blurb:'Modelling a real business process in code.',items:[
     {name:'Service Management System',c1:'#1f7a6a',c2:'#0e3a34',pts:['Django prototype for a Singapore field-service SME, covering the service-report side of the report-to-invoice workflow','Report lifecycle as a six-state machine; illegal transitions are rejected in one place','Default-deny access control, so technicians only ever see their own reports'],tags:['Django','SQLite'],url:'https://github.com/xylonc/timesheet-automation'}
