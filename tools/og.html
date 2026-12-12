@@ -7,7 +7,8 @@
   Source for public/og.jpg (the link preview image).
   Lives in tools/, outside public/, so it is never deployed.
   To regenerate: open this file in Chrome, DevTools (F12) > Ctrl+Shift+P > "Capture node screenshot"
-  with the #og element selected. Then save it as public/og-v2.jpg (bump the number each time).
+  with the #og element selected. Then save it as public/og-vN.jpg (bump the number each time).
+  The photo is loaded from ../public/photos/, so open this file from inside the repo.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,13 +32,12 @@ h1 i{font-weight:400;display:block;padding-left:28px}
   grid-template:auto 1fr auto/minmax(0,1fr) auto}
 .face::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.13) 50%,transparent 60%)}
 .foil{background:conic-gradient(from 40deg,#9ff2ff,#f5b8ff,#fff0a8,#a8ffd6,#b5c3ff,#9ff2ff)}
-.mono{grid-area:1/1;width:15cqi;height:15cqi;border-radius:50%;padding:1.5px}
-.mono span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2f1452;font:700 6.4cqi/1 "Bodoni Moda",serif}
-.mono b{background:conic-gradient(from 40deg,#9ff2ff,#f5b8ff,#fff0a8,#a8ffd6,#b5c3ff,#9ff2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ftag{grid-area:1/2;text-align:right;font-size:3.1cqi;color:#d9c9f2}
-.who{grid-area:3/1/4/3}
+.mono{grid-area:1/2/4/3;align-self:center;justify-self:end;width:31cqi;height:31cqi;border-radius:50%;padding:.7cqi;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.mono img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#2f1452}
+.ftag{grid-area:1/1;text-align:left;font-size:3.1cqi;color:#d9c9f2}
+.who{grid-area:3/1/4/2;align-self:end}
 .who i{display:block;width:22cqi;height:2px;margin-bottom:3.2cqi;border-radius:2px}
-.who b{display:block;font:500 10.5cqi/.95 "Bodoni Moda",serif;letter-spacing:-.03em}
+.who b{display:block;font:500 9cqi/.95 "Bodoni Moda",serif;letter-spacing:-.03em;white-space:nowrap}
 .who span{display:block;margin-top:2.2cqi;font-size:3.4cqi;color:#e7d9fb}
 </style>
 </head>
@@ -51,7 +51,7 @@ h1 i{font-weight:400;display:block;padding-left:28px}
   <div class="stage">
     <div class="note">
       <div class="face">
-        <div class="mono foil"><span><b>XC</b></span></div>
+        <div class="mono foil"><img src="../public/photos/xylon-headshot.jpg" alt=""></div>
         <div class="ftag">Backend · Data · Security</div>
         <div class="who"><i class="foil"></i><b>Xylon Chan</b><span>Computer Engineering, NUS</span></div>
       </div>
